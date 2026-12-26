@@ -133,7 +133,6 @@ advantage of `C` over `gold` is a 7B-scale effect.
 ```bash
 curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
 export PATH="$HOME/.elan/bin:$PATH"
-mkdir -p lean_env && cp lean_env/* my_lean_env/ 2>/dev/null || true   # files from this repo
 cd lean_env && lake exe cache get      # downloads Mathlib oleans (~5.8 GB)
 lake build                              # sanity check
 ```
@@ -196,8 +195,10 @@ table, so the non-GPU parts (steps 5 and the overlap audit) can be re-checked wi
 re-training:
 
 ```bash
+cp ../results/*.verified.jsonl .    # the analysis scripts read from the cwd
 python overlap.py                   # leakage audit, four axes
-python cx_cascade2.py               # needs the verified files next to the scripts
+python cx_cascade2.py               # retry-cascade comparison
+python dpo_stats.py                 # DPO head-to-head
 ```
 
 ### Retry baselines for the cascade
@@ -233,7 +234,7 @@ python cx_hist2.py --pool cx_eval_view --m0 cx2_m0 --out m0_hist --new 640 --bat
 
 Prompt format (identical for M0, every arm and DPO):
 
-```
+````
 Compiler diagnostics:
 <Lean error>
 
@@ -246,7 +247,7 @@ Incorrect Lean file:
 ```
 
 Return the corrected proof body in <proof> tags.
-```
+````
 
 Answer format for training: `<proof>\n<body>\n</proof>` + EOS; prompt tokens are masked
 (`labels = -100`). Verification compiles the whole file
