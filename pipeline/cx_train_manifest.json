@@ -1,0 +1,12 @@
+{
+  "raw": 4128,
+  "kept": 4124,
+  "drops": {
+    "too_long": 1,
+    "prepare": 3
+  },
+  "types": {
+    "tme": 3288,
+    "lme": 836
+  }
+}

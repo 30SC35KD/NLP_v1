@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "C": 156,
+    "gold": 156,
+    "B": 156,
+    "rand": 156
+  },
+  "matched": 156,
+  "drops": {
+    "gold_missing": 0,
+    "prepare_fail": 0,
+    "too_long": 0,
+    "no_ops": 0
+  }
+}

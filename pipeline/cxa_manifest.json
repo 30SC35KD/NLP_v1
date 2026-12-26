@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "C": 192,
+    "gold": 192,
+    "B": 192,
+    "rand": 192
+  },
+  "matched": 192,
+  "drops": {
+    "gold_missing": 0,
+    "prepare_fail": 0,
+    "too_long": 0
+  }
+}
